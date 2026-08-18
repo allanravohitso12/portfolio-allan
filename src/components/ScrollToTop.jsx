@@ -25,6 +25,7 @@ export default function ScrollToTop() {
       }, 50);
       return () => window.clearTimeout(timer);
     }
+    
 
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname, hash, navigationType]);
