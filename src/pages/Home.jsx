@@ -4,7 +4,7 @@ import AuroraBackground from "@/components/portfolio/AuroraBackground";
 import Navbar from "@/components/portfolio/Navbar";
 import HeroSection from "@/components/portfolio/HeroSection";
 import AboutSection from "@/components/portfolio/AboutSection";
-import SkillsSection from "@/components/portfolio/SkillsSection";
+import SkillsSection from "@/components/portfolio/Skills";
 import ProjectsSection from "@/components/portfolio/ProjectsSection";
 import QuotesSection from "@/components/portfolio/QuotesSection";
 import ExperienceSection from "@/components/portfolio/ExperienceSection";
