@@ -107,7 +107,10 @@ export default function HeroSection() {
               <GlowButton href="#contact" variant="secondary">
                 {t.hero.contactMe}
               </GlowButton>
-              <GlowButton href="#contact" variant="secondary">
+              <GlowButton
+                href="/CV-Ravohitsoa Fitokiana Allan Patrick.pdf"
+                download="CV-Ravohitsoa Fitokiana Allan Patrick.pdf"
+              >
                 <Download size={16} />
                 {t.hero.downloadCV}
               </GlowButton>

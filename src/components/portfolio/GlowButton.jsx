@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { motion } from "framer-motion";
 
-export default function GlowButton({ children, href, onClick, variant = "primary", className = "" }) {
+export default function GlowButton({ children, href, onClick, variant = "primary", className = "", ...props }) {
   const btnRef = useRef(null);
 
   const handleMouseMove = (e) => {
@@ -17,13 +17,14 @@ export default function GlowButton({ children, href, onClick, variant = "primary
     : "glass-card text-foreground border border-transparent hover:border-[#3B82F6]/10";
 
   const Tag = href ? "a" : "button";
-  const props = href ? { href } : { onClick };
+  const baseProps = href ? { href } : { onClick };
+  const combinedProps = { ...baseProps, ...props };
 
   return (
     <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
       <Tag
         ref={btnRef}
-        {...props}
+        {...combinedProps}
         onMouseMove={handleMouseMove}
         className={`relative overflow-hidden inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300 ${baseClasses} ${className}`}
         style={{ isolation: "isolate" }}

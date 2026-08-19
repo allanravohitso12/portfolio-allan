@@ -41,7 +41,7 @@ const skillCategories = [
       { name: "MySQL", icon: Database, level: 82 },
       { name: "AWS", icon: Cloud, level: 78 },
       { name: "Git/GitHub", icon: GitBranch, level: 90 },
-      { name: "Jira", icon: Layout, level: 80 },
+      { name: "Jira/Trello", icon: Layout, level: 80 },
       { name: "Postman", icon: Server, level: 85 },
       { name: "Linux", icon: Terminal, level: 82 },
       { name: "n8n", icon: GitBranch, level: 88 },

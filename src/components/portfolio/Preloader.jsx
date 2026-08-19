@@ -70,7 +70,7 @@ export default function Preloader({ onComplete }) {
             transition={{ delay: 0.2 }}
           >
             <h1 className="text-2xl font-bold font-display text-gradient mb-1">Allan Patrick</h1>
-            <p className="text-sm text-muted-foreground">Développeur Full Stack</p>
+            <p className="text-sm text-muted-foreground">Développeur Full Stack | AI & Automatisation</p>
           </motion.div>
 
           <div className="w-48">

@@ -18,20 +18,110 @@ function TypingDots() {
   );
 }
 
-const staticResponses = {
-  fr: [
-    "Allan est un développeur fullstack passionné basé à Madagascar. Il maîtrise React, Spring Boot et Python !",
-    "Son projet Digital Banking est une API REST pour la gestion d'un portefeuille virtuel.",
-    "Allan a obtenu sa Licence en Informatique à la Haute École d'Informatique (HEI).",
-    "Il est disponible pour de nouvelles opportunités. N'hésitez pas à le contacter !",
-  ],
-  en: [
-    "Allan is a passionate fullstack developer based in Madagascar. He masters React, Spring Boot and Python!",
-    "His Digital Banking project is a REST API for virtual wallet management.",
-    "Allan obtained his Bachelor's in Computer Science from the Haute École d'Informatique (HEI).",
-    "He is available for new opportunities. Feel free to contact him!",
-  ],
+const responseMap = {
+  fr: {
+    skills: [
+      "Allan maîtrise principalement Java, Spring Boot, ReactJS, Next.js, Python et Kotlin. Ses compétences couvrent aussi PostgreSQL, AWS, Tailwind CSS, n8n et Power BI.",
+      "Ses compétences techniques incluent le développement backend Spring Boot, le frontend React/Next.js, ainsi que l'automatisation avec n8n et la gestion de bases de données PostgreSQL et MySQL.",
+      "Allan est également à l'aise avec les outils DevOps comme Git et AWS, ainsi qu'avec des ERP comme Odoo 16 pour la gestion métier.",
+    ],
+    projects: [
+      "Parmi ses projets : Digital Banking (API REST portefeuille virtuel), Car-Show (plateforme vente voitures Next.js), PLAYMUSIQUE (application mobile Kotlin), WEB RECONSTRUCT (analyse de sites web) et Automatisation de formulaires (n8n/Google Sheets).",
+      "Ses projets notables incluent le Digital Banking avec tests unitaires JUnit, le Patrimoine financier avec coordination d'équipe, et le Car-Show avec Next.js et React-Admin.",
+      "Il a développé Faceback (réseau social), WEB RECONSTRUCT (génération d'applications web complètes) et une automatisation de formulaires n8n, entre autres.",
+    ],
+    experience: [
+      "Allan a été Développeur Back-End chez Madagascar Ground Handling (Juin-Octobre 2025), travaillant sur Odoo 16 avec Python et PostgreSQL pour la gestion des vols.",
+      "Il a également réalisé des automatisations de formulaires avec n8n et Google Sheets, démontrant sa capacité à intégrer des outils no-code/low-code.",
+      "Son expérience inclut le développement backend sous Odoo 16 et la participation à des projets académiques et professionnels variés.",
+    ],
+    education: [
+      "Allan est diplômé d'une Licence en Informatique de la Haute École d'Informatique (HEI), obtenue en novembre 2025.",
+      "Il a obtenu son Baccalauréat scientifique au Lycée J.J Rabearivelo en 2021 avant de poursuivre ses études supérieures à l'HEI.",
+      "Sa formation à l'HEI lui a donné une solide base en développement logiciel, programmation orientée objet, modélisation de données et automatisation.",
+    ],
+    contact: [
+      "Allan est actuellement disponible pour de nouvelles opportunités. Vous pouvez le contacter à hei.allan.3@gmail.com ou au +261 32 65 030 50.",
+      "N'hésitez pas à envoyer un message via le formulaire de contact ou directement par email à hei.allan.3@gmail.com pour discuter de vos projets.",
+      "Il est basé à Ambatolampy Tsimahafotsy, Madagascar, et ouvert à des opportunités professionnelles en développement fullstack ou en automatisation.",
+    ],
+    general: [
+      "Je suis l'assistant d'Allan. Posez-moi une question précise sur ses compétences, ses projets, son expérience, sa formation ou ses coordonnées.",
+      "Je peux vous renseigner sur le parcours, les projets et les compétences d'Allan. Quelle information recherchez-vous exactement ?",
+    ],
+  },
+  en: {
+    skills: [
+      "Allan primarily masters Java, Spring Boot, ReactJS, Next.js, Python, and Kotlin. His technical skills also cover PostgreSQL, AWS, Tailwind CSS, n8n, and Power BI.",
+      "His technical stack includes Spring Boot backend development, React/Next.js frontend, as well as automation with n8n and database management with PostgreSQL and MySQL.",
+      "Allan is also proficient with DevOps tools like Git and AWS, and with ERP systems like Odoo 16 for business process management.",
+    ],
+    projects: [
+      "His key projects include Digital Banking (REST API virtual wallet), Car-Show (car sales platform with Next.js), PLAYMUSIQUE (Kotlin mobile app), WEB RECONSTRUCT (website analysis), and Form Automation (n8n/Google Sheets).",
+      "Notable projects: Digital Banking with JUnit unit testing, the Wealth management project with team coordination, and Car-Show built with Next.js and React-Admin.",
+      "He has also developed Faceback (social network), WEB RECONSTRUCT (full web app generation), and n8n form automations, among others.",
+    ],
+    experience: [
+      "Allan worked as a Back-End Developer at Madagascar Ground Handling (June-October 2025), developing with Odoo 16 (Python/PostgreSQL) for flight management.",
+      "He also built form automations with n8n and Google Sheets, demonstrating his ability to integrate no-code/low-code tools.",
+      "His experience includes backend development under Odoo 16 and participation in diverse academic and professional projects.",
+    ],
+    education: [
+      "Allan holds a Bachelor's in Computer Science from the Haute École d'Informatique (HEI), obtained in November 2025.",
+      "He earned his scientific Baccalauréat at Lycée J.J Rabearivelo in 2021 before pursuing higher studies at HEI.",
+      "His training at HEI provided a strong foundation in software development, object-oriented programming, data modeling, and automation.",
+    ],
+    contact: [
+      "Allan is currently available for new opportunities. You can reach him at hei.allan.3@gmail.com or +261 32 65 030 50.",
+      "Feel free to send a message via the contact form or directly email hei.allan.3@gmail.com to discuss your projects.",
+      "He is based in Ambatolampy Tsimahafotsy, Madagascar, and open to opportunities in fullstack development or automation.",
+    ],
+    general: [
+      "I'm Allan's assistant. Ask me a precise question about his skills, projects, experience, education, or contact details.",
+      "I can provide information about Allan's background, projects, and skills. What specific information are you looking for?",
+    ],
+  },
 };
+
+const keywordMap = {
+  fr: {
+    skills: ["compétence", "skill", "stack", "technologie", "tech", "langage", "framework", "outil", "maîtrise", "sait faire"],
+    projects: ["projet", "project", "réalisé", "application", "app", "plateforme", "portfolio", "digital banking", "car-show", "playmusique", "patrimoine", "faceback", "reconstruct", "automatisation"],
+    experience: ["expérience", "experience", "travail", "job", "stage", "entreprise", "poste", "développeur", "backend", "odoo", "madagascar ground handling"],
+    education: ["diplôme", "formation", "licence", "baccalauréat", "bac", "école", "hei", "étude", "étudiant", "gradué", "diplomé"],
+    contact: ["contact", "email", "mail", "téléphone", "phone", "joindre", "contacter", "disponible", "opportunité", "embauche", "localisation", "adresse"],
+  },
+  en: {
+    skills: ["skill", "skills", "stack", "technology", "tech", "language", "framework", "tool", "master", "mastered", "proficient"],
+    projects: ["project", "projects", "built", "app", "application", "platform", "portfolio", "digital banking", "car-show", "playmusique", "patrimoine", "wealth", "faceback", "reconstruct", "automation"],
+    experience: ["experience", "work", "job", "internship", "company", "position", "developer", "backend", "odoo", "madagascar ground handling"],
+    education: ["degree", "graduation", "bachelor", "baccalaureate", "school", "hei", "study", "student", "graduate", "graduated"],
+    contact: ["contact", "email", "mail", "phone", "reach", "available", "opportunity", "hire", "location", "address"],
+  },
+};
+
+function matchTopic(text, lang) {
+  const lower = text.toLowerCase();
+  const topics = keywordMap[lang] || keywordMap.en;
+  let bestMatch = "general";
+  let bestCount = 0;
+
+  for (const [topic, keywords] of Object.entries(topics)) {
+    const count = keywords.reduce((acc, kw) => acc + (lower.includes(kw) ? 1 : 0), 0);
+    if (count > bestCount) {
+      bestCount = count;
+      bestMatch = topic;
+    }
+  }
+
+  return bestMatch;
+}
+
+function getReply(text, lang) {
+  const topic = matchTopic(text, lang);
+  const replies = responseMap[lang]?.[topic] || responseMap.en.general;
+  return replies[Math.floor(Math.random() * replies.length)];
+}
 
 export default function AIAssistant() {
   const { t, lang } = useApp();
@@ -64,8 +154,7 @@ export default function AIAssistant() {
 
     try {
       await new Promise((resolve) => setTimeout(resolve, 600 + Math.random() * 800));
-      const responses = staticResponses[lang] || staticResponses.en;
-      const reply = responses[Math.floor(Math.random() * responses.length)];
+      const reply = getReply(input, lang);
       setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
     } catch {
       setMessages((prev) => [...prev, { role: "assistant", content: t.ai.error }]);
