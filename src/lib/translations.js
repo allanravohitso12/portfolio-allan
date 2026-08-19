@@ -193,8 +193,7 @@ export const translations = {
       copied: "Copié !",
     },
     footer: {
-      designed: "Conçu avec",
-      location: "à Madagascar",
+      copyright: "© {year} Allan Patrick RAVOHITSOA. Tous droits réservés.",
     },
     ai: {
       greeting: "Bonjour 👋 Je suis l'assistant d'Allan. Posez-moi une question sur son parcours, ses projets ou ses compétences !",
@@ -412,8 +411,7 @@ Réponds toujours de manière courte, amicale et professionnelle. Si on te deman
       copied: "Copied!",
     },
     footer: {
-      designed: "Designed with",
-      location: "in Madagascar",
+      copyright: "© {year} Allan Patrick RAVOHITSOA. All rights reserved.",
     },
     ai: {
       greeting: "Hello 👋 I'm Allan's assistant. Ask me anything about his background, projects, or skills!",
