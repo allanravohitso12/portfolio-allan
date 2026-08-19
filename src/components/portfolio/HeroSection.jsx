@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, Code2, Layers, Smartphone, Server, Download } from "lucide-react";
+import { Code2, Layers, Smartphone, Server, Download } from "lucide-react";
 import GlowButton from "@/components/portfolio/GlowButton";
 import ScrollReveal from "@/components/portfolio/ScrollReveal";
 import { useApp } from "@/lib/AppContext";

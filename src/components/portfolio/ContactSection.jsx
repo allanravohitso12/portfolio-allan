@@ -19,8 +19,14 @@ import ScrollReveal from "@/components/portfolio/ScrollReveal";
 import GlowButton from "@/components/portfolio/GlowButton";
 import { useApp } from "@/lib/AppContext";
 
+import emailjs from "@emailjs/browser";
+
 export default function ContactSection() {
   const { t } = useApp();
+
+  const EMAILJS_SERVICE_ID = "service_r1nipmu";
+  const EMAILJS_TEMPLATE_ID = "template_9mvt8nc";
+  const EMAILJS_PUBLIC_KEY = "rnCHn1TExKdqIwJJ1";
 
   const [copied, setCopied] = useState(false);
 
@@ -113,26 +119,17 @@ export default function ContactSection() {
     setStatus(null);
 
     try {
-      /*
-       * IMPORTANT :
-       *
-       * Cette partie doit appeler ton backend Base44.
-       *
-       * Exemple :
-       *
-       * const response = await base44.functions.invoke("sendContactEmail", {
-       *   name: formData.name,
-       *   email: formData.email,
-       *   message: formData.message,
-       * });
-       *
-       * Le backend devra ensuite envoyer l'email vers :
-       * hei.allan.3@gmail.com
-       */
-
-      // TEMPORAIRE :
-      // Remplace cette partie par ton appel à la fonction Base44.
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          to_email: "hei.allan.3@gmail.com",
+        },
+        EMAILJS_PUBLIC_KEY
+      );
 
       setStatus({
         type: "success",
